@@ -1,0 +1,97 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------
+   Sistema de diseño "El Grano y la Página"
+   Paleta inspirada en papel envejecido, café tostado y latón.
+   ------------------------------------------------------------------ */
+@theme {
+  --color-espresso: #241811;
+  --color-cafe: #3d2a1e;
+  --color-cafe-claro: #5c4033;
+  --color-laton: #b98a4b;
+  --color-laton-claro: #d9b483;
+  --color-papel: #f4ebdc;
+  --color-pergamino: #e8d9be;
+  --color-crema: #fbf6ec;
+  --color-salvia: #6b7a5a;
+  --color-burdeos: #7a2e2e;
+
+  --font-display: 'Playfair Display', 'Georgia', serif;
+  --font-body: 'Lora', 'Georgia', serif;
+  --font-mono: 'Courier Prime', 'Courier New', monospace;
+
+  --radius-vintage: 2px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-papel);
+    color: var(--color-espresso);
+    font-family: var(--font-body);
+    /* Textura sutil de papel: ruido tramado a base de gradientes */
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(185, 138, 75, 0.07) 0, transparent 45%),
+      radial-gradient(circle at 85% 70%, rgba(107, 122, 90, 0.06) 0, transparent 40%);
+    background-attachment: fixed;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  ::selection {
+    background-color: var(--color-laton);
+    color: var(--color-crema);
+  }
+}
+
+@layer components {
+  /* Etiqueta tipográfica de máquina de escribir, usada en secciones */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--color-cafe-claro);
+  }
+
+  /* Filete decorativo con rombo central */
+  .filete {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--color-laton);
+  }
+  .filete::before,
+  .filete::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.45;
+  }
+}
+
+/* Barra de desplazamiento acorde a la paleta */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-pergamino);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-cafe-claro);
+  border: 2px solid var(--color-pergamino);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-cafe);
+}
