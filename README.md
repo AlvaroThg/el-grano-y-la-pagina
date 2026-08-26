@@ -175,7 +175,7 @@ Se usa `--no-ff` en las fusiones para que el histórico conserve la forma de cad
 - [x] Modelo de dominio y repositorio genérico en memoria
 - [x] ABM de Menú — `feature/abm-menu`
 - [x] ABM de Biblioteca — `feature/abm-biblioteca`
-- [ ] ABM de Eventos — `feature/abm-eventos`
+- [x] ABM de Eventos — `feature/abm-eventos`
 
 ---
 

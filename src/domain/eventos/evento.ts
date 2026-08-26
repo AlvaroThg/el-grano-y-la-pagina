@@ -47,6 +47,32 @@ export const eventoVacio = (): BorradorEvento => ({
 export const lugaresDisponibles = (evento: Pick<Evento, 'cupo' | 'inscritos'>): number =>
   Math.max(0, evento.cupo - evento.inscritos)
 
+/** Porcentaje de ocupación, acotado entre 0 y 100 para poder dibujarlo. */
+export const ocupacion = (evento: Pick<Evento, 'cupo' | 'inscritos'>): number =>
+  evento.cupo <= 0 ? 100 : Math.min(100, Math.round((evento.inscritos / evento.cupo) * 100))
+
+export type NivelDeCupo = 'libre' | 'ultimos' | 'completo'
+
+/**
+ * Qué tan lleno está un encuentro. Avisamos de «últimos lugares» a partir del
+ * 75 % porque es cuando conviene empujar la convocatoria.
+ */
+export const nivelDeCupo = (evento: Pick<Evento, 'cupo' | 'inscritos'>): NivelDeCupo => {
+  if (lugaresDisponibles(evento) === 0) return 'completo'
+  return ocupacion(evento) >= 75 ? 'ultimos' : 'libre'
+}
+
+export const hayLugar = (evento: Pick<Evento, 'cupo' | 'inscritos'>): boolean =>
+  lugaresDisponibles(evento) > 0
+
+/** Compara solo la fecha del calendario: un evento de hoy todavía cuenta como próximo. */
+export const yaOcurrio = (evento: Pick<Evento, 'fecha'>, hoy = new Date()): boolean =>
+  evento.fecha < hoy.toISOString().slice(0, 10)
+
+/** Orden natural de una agenda: por fecha y, dentro del día, por hora. */
+export const porFechaAscendente = (a: Evento, b: Evento): number =>
+  `${a.fecha}T${a.hora}`.localeCompare(`${b.fecha}T${b.hora}`)
+
 export const validarEvento = (borrador: BorradorEvento): ResultadoValidacion<BorradorEvento> => {
   const errores = compactarErrores<BorradorEvento>({
     titulo:
