@@ -56,6 +56,9 @@ export function PaginaMenu() {
 
   const cifras = useMemo(() => {
     const disponibles = productos.filter((producto) => producto.disponible)
+
+    // A propósito promediamos solo lo disponible: es el precio de lo que alguien
+    // puede pedir hoy. La etiqueta lo dice para que la cifra no se malinterprete.
     const promedio = disponibles.length
       ? disponibles.reduce((suma, producto) => suma + producto.precio, 0) / disponibles.length
       : 0
@@ -64,7 +67,7 @@ export function PaginaMenu() {
       { etiqueta: 'Líneas en carta', valor: String(productos.length) },
       { etiqueta: 'Disponibles', valor: String(disponibles.length) },
       { etiqueta: 'Agotadas', valor: String(productos.length - disponibles.length) },
-      { etiqueta: 'Precio promedio', valor: formatearPrecio(promedio) },
+      { etiqueta: 'Promedio disponibles', valor: formatearPrecio(promedio) },
     ]
   }, [productos])
 
