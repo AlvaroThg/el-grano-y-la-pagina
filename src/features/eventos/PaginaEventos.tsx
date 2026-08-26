@@ -4,10 +4,12 @@ import { Buscador } from '@/components/ui/Buscador'
 import { DialogoConfirmacion } from '@/components/ui/DialogoConfirmacion'
 import { EncabezadoSeccion } from '@/components/ui/EncabezadoSeccion'
 import { EstadoVacio } from '@/components/ui/EstadoVacio'
+import { Fotografia } from '@/components/ui/Fotografia'
 import { Modal } from '@/components/ui/Modal'
 import { PanelDeCifras } from '@/components/ui/PanelDeCifras'
 import { FormularioEvento } from '@/features/eventos/FormularioEvento'
 import { TarjetaEvento } from '@/features/eventos/TarjetaEvento'
+import { FOTOS } from '@/config/imagenes'
 import { repositorioEventos } from '@/data/repositorios'
 import {
   hayLugar,
@@ -119,6 +121,13 @@ export function PaginaEventos() {
         titulo="Los encuentros"
         descripcion="Círculos de lectura, catas y talleres: fecha, facilitador, cupo y cuánta gente ya reservó su silla."
         acciones={<Boton onClick={gestion.abrirAlta}>+ Nuevo encuentro</Boton>}
+      />
+
+      <Fotografia
+        src={FOTOS.salaEventos.src}
+        alt={FOTOS.salaEventos.alt}
+        proporcion="aspect-[16/5]"
+        className="mt-8"
       />
 
       <div className="mt-8">
