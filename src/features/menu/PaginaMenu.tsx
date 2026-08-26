@@ -4,10 +4,12 @@ import { Buscador } from '@/components/ui/Buscador'
 import { DialogoConfirmacion } from '@/components/ui/DialogoConfirmacion'
 import { EncabezadoSeccion } from '@/components/ui/EncabezadoSeccion'
 import { EstadoVacio } from '@/components/ui/EstadoVacio'
+import { Fotografia } from '@/components/ui/Fotografia'
 import { Modal } from '@/components/ui/Modal'
 import { PanelDeCifras } from '@/components/ui/PanelDeCifras'
 import { FormularioProducto } from '@/features/menu/FormularioProducto'
 import { LineaDeCarta } from '@/features/menu/LineaDeCarta'
+import { FOTOS } from '@/config/imagenes'
 import { repositorioProductos } from '@/data/repositorios'
 import { CATEGORIAS_PRODUCTO } from '@/domain/menu/producto'
 import type { BorradorProducto, CategoriaProducto, Producto } from '@/domain/menu/producto'
@@ -95,6 +97,13 @@ export function PaginaMenu() {
         titulo="La carta"
         descripcion="Cafés de origen, infusiones y repostería. Cada línea del menú se da de alta, se corrige o se retira desde aquí."
         acciones={<Boton onClick={gestion.abrirAlta}>+ Nueva línea</Boton>}
+      />
+
+      <Fotografia
+        src={FOTOS.pizarraMenu.src}
+        alt={FOTOS.pizarraMenu.alt}
+        proporcion="aspect-[16/5]"
+        className="mt-8"
       />
 
       <div className="mt-8">

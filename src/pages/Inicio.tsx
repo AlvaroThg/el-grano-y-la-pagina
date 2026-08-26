@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import { AREAS } from '@/config/areas'
+import { FOTOS } from '@/config/imagenes'
 import { Boton } from '@/components/ui/Boton'
+import { Fotografia } from '@/components/ui/Fotografia'
 
 export function Inicio() {
   return (
@@ -64,6 +66,17 @@ export function Inicio() {
         </div>
       </section>
 
+      {/* ------------------------------------------------------- El salón */}
+      <section className="mx-auto max-w-6xl px-5 pt-16">
+        <Fotografia
+          src={FOTOS.salon.src}
+          alt={FOTOS.salon.alt}
+          proporcion="aspect-[21/9]"
+          prioritaria
+          pie="El salón, una tarde de jueves · Fotografía de la casa"
+        />
+      </section>
+
       {/* -------------------------------------------------- Áreas de gestión */}
       <section className="mx-auto max-w-6xl px-5 py-20">
         <div className="max-w-2xl">
@@ -80,18 +93,26 @@ export function Inicio() {
             <Link
               key={area.clave}
               to={area.ruta}
-              className="group flex flex-col border border-cafe-claro/30 bg-crema/70 p-7 transition-all hover:-translate-y-1 hover:border-laton hover:shadow-[6px_6px_0_0_rgba(185,138,75,0.35)]"
+              className="group flex flex-col border border-cafe-claro/30 bg-crema/70 transition-all hover:-translate-y-1 hover:border-laton hover:shadow-[6px_6px_0_0_rgba(185,138,75,0.35)]"
             >
-              <span aria-hidden className="text-3xl">
-                {area.icono}
-              </span>
-              <h3 className="mt-5 text-2xl text-espresso">{area.nombre}</h3>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-cafe-claro">
-                {area.descripcion}
-              </p>
-              <span className="mt-6 font-mono text-[0.65rem] uppercase tracking-[0.2em] text-laton transition-transform group-hover:translate-x-1">
-                Gestionar →
-              </span>
+              <Fotografia
+                src={FOTOS[area.foto].src}
+                alt={FOTOS[area.foto].alt}
+                proporcion="aspect-[3/2]"
+                className="[&>div]:border-0 [&>div]:border-b [&>div]:border-cafe-claro/25"
+              />
+              <div className="flex flex-1 flex-col p-7">
+                <span aria-hidden className="text-3xl">
+                  {area.icono}
+                </span>
+                <h3 className="mt-4 text-2xl text-espresso">{area.nombre}</h3>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-cafe-claro">
+                  {area.descripcion}
+                </p>
+                <span className="mt-6 font-mono text-[0.65rem] uppercase tracking-[0.2em] text-laton transition-transform group-hover:translate-x-1">
+                  Gestionar →
+                </span>
+              </div>
             </Link>
           ))}
         </div>

@@ -4,11 +4,13 @@ import { Buscador } from '@/components/ui/Buscador'
 import { DialogoConfirmacion } from '@/components/ui/DialogoConfirmacion'
 import { EncabezadoSeccion } from '@/components/ui/EncabezadoSeccion'
 import { EstadoVacio } from '@/components/ui/EstadoVacio'
+import { Fotografia } from '@/components/ui/Fotografia'
 import { Modal } from '@/components/ui/Modal'
 import { PanelDeCifras } from '@/components/ui/PanelDeCifras'
 import { Encabezados, Tabla } from '@/components/ui/Tabla'
 import { FilaLibro } from '@/features/biblioteca/FilaLibro'
 import { FormularioLibro } from '@/features/biblioteca/FormularioLibro'
+import { FOTOS } from '@/config/imagenes'
 import { repositorioLibros } from '@/data/repositorios'
 import { ESTADOS_LIBRO, GENEROS_LIBRO } from '@/domain/biblioteca/libro'
 import type { BorradorLibro, EstadoLibro, GeneroLibro, Libro } from '@/domain/biblioteca/libro'
@@ -103,6 +105,13 @@ export function PaginaBiblioteca() {
         titulo="El acervo"
         descripcion="Los ejemplares que la casa presta a su comunidad lectora, con autor, estante y estado de préstamo."
         acciones={<Boton onClick={gestion.abrirAlta}>+ Nuevo ejemplar</Boton>}
+      />
+
+      <Fotografia
+        src={FOTOS.salon.src}
+        alt={FOTOS.salon.alt}
+        proporcion="aspect-[16/5]"
+        className="mt-8"
       />
 
       <div className="mt-8">
