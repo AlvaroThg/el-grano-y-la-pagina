@@ -37,6 +37,24 @@ export interface Libro extends Entidad {
 
 export type BorradorLibro = Borrador<Libro>
 
+/**
+ * Movimiento de préstamo sugerido para un ejemplar según su estado actual.
+ * Es la regla que permite prestar o recibir un libro sin abrir el formulario
+ * completo, y vive en el dominio porque describe cómo circula el acervo.
+ */
+export const movimientoSugerido = (
+  estado: EstadoLibro,
+): { etiqueta: string; siguiente: EstadoLibro } => {
+  switch (estado) {
+    case 'Disponible':
+      return { etiqueta: 'Prestar', siguiente: 'Prestado' }
+    case 'Prestado':
+      return { etiqueta: 'Recibir', siguiente: 'Disponible' }
+    case 'En restauración':
+      return { etiqueta: 'Reingresar', siguiente: 'Disponible' }
+  }
+}
+
 export const libroVacio = (): BorradorLibro => ({
   titulo: '',
   autor: '',
