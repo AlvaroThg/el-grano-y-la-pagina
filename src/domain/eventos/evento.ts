@@ -1,3 +1,4 @@
+import { hoyISO } from '@/domain/shared/fechas'
 import type { Borrador, Entidad, ResultadoValidacion } from '@/domain/shared/types'
 import {
   compactarErrores,
@@ -35,7 +36,7 @@ export type BorradorEvento = Borrador<Evento>
 export const eventoVacio = (): BorradorEvento => ({
   titulo: '',
   tipo: 'Círculo de lectura',
-  fecha: new Date().toISOString().slice(0, 10),
+  fecha: hoyISO(),
   hora: '19:00',
   facilitador: '',
   cupo: 12,
@@ -65,9 +66,12 @@ export const nivelDeCupo = (evento: Pick<Evento, 'cupo' | 'inscritos'>): NivelDe
 export const hayLugar = (evento: Pick<Evento, 'cupo' | 'inscritos'>): boolean =>
   lugaresDisponibles(evento) > 0
 
-/** Compara solo la fecha del calendario: un evento de hoy todavía cuenta como próximo. */
-export const yaOcurrio = (evento: Pick<Evento, 'fecha'>, hoy = new Date()): boolean =>
-  evento.fecha < hoy.toISOString().slice(0, 10)
+/**
+ * Compara solo la fecha del calendario: un evento de hoy todavía cuenta como
+ * próximo. La referencia se toma en hora local, no en UTC.
+ */
+export const yaOcurrio = (evento: Pick<Evento, 'fecha'>, hoy: Date = new Date()): boolean =>
+  evento.fecha < hoyISO(hoy)
 
 /** Orden natural de una agenda: por fecha y, dentro del día, por hora. */
 export const porFechaAscendente = (a: Evento, b: Evento): number =>
